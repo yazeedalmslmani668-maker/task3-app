@@ -1,12 +1,26 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AddFivePipe } from './add-five-pipe';
+
+interface Cat {
+  name: string;
+  age: number;
+}
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [CommonModule, AddFivePipe],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('task3-app');
+  message = 'hello';
+  today = new Date();
+  number = 10;
+
+  cats: Cat[] = [
+    { name: 'Барсик', age: 2 },
+    { name: 'Мурка', age: 3 },
+    { name: 'Рыжик', age: 1 }
+  ];
 }
